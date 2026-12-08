@@ -1,0 +1,91 @@
+{
+  "site": {
+    "name": "貓咪和室 Neko Tatami",
+    "language": "zh-Hant",
+    "version": "1.0.0"
+  },
+  "game": {
+    "startingFood": 12,
+    "maxFood": 99,
+    "freeFoodIntervalSeconds": 60,
+    "maxVisitors": 8,
+    "visitorStaySecondsMin": 35,
+    "visitorStaySecondsMax": 55
+  },
+  "cats": [
+    {
+      "id": "momo",
+      "name": "麻糬",
+      "coat": "奶油白"
+    },
+    {
+      "id": "sumi",
+      "name": "墨墨",
+      "coat": "黑色"
+    },
+    {
+      "id": "kinako",
+      "name": "黃豆粉",
+      "coat": "橘棕色"
+    },
+    {
+      "id": "ichigo",
+      "name": "草莓",
+      "coat": "粉白色"
+    },
+    {
+      "id": "ao",
+      "name": "小藍",
+      "coat": "藍灰色"
+    },
+    {
+      "id": "mike",
+      "name": "三花",
+      "coat": "三花色"
+    },
+    {
+      "id": "tora",
+      "name": "虎斑",
+      "coat": "棕色虎斑"
+    },
+    {
+      "id": "goma",
+      "name": "芝麻",
+      "coat": "灰白色"
+    },
+    {
+      "id": "yuki",
+      "name": "雪丸",
+      "coat": "純白色"
+    },
+    {
+      "id": "choco",
+      "name": "可可",
+      "coat": "巧克力棕"
+    },
+    {
+      "id": "mikan",
+      "name": "橘子",
+      "coat": "橘色虎斑"
+    },
+    {
+      "id": "luna",
+      "name": "月見",
+      "coat": "薰衣草灰"
+    }
+  ],
+  "storage": {
+    "mode": "localStorage",
+    "keys": [
+      "nekoFood",
+      "nekoSeen",
+      "nekoLastGift"
+    ]
+  },
+  "supabase": {
+    "enabled": false,
+    "url": "",
+    "anonKey": "",
+    "notes": "目前網站預設使用瀏覽器 localStorage。若要啟用雲端同步，請再設定 Supabase URL、anon key 並加入登入功能。"
+  }
+}

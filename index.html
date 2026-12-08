@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#273a32">
+<title>貓咪和室｜Neko Tatami</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+:root{--ink:#26372f;--cream:#f8f1df;--paper:#fffaf0;--green:#52765b;--gold:#e5b85e;--muted:#887f6b}
+*{box-sizing:border-box}
+body{margin:0;background:#e9dfc9;color:var(--ink);font-family:'Noto Sans TC',sans-serif}
+button{font:inherit;cursor:pointer}
+.topbar{height:72px;background:#293b33;color:#fff5dd;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1180px)/2));box-shadow:0 4px 0 #1d2d27}
+.brand{font-family:'DotGothic16',sans-serif;font-size:22px;letter-spacing:1px;display:flex;gap:12px;align-items:center}
+.brand-mark{font-size:30px}
+.top-note{font-size:12px;color:#d6ddc9;letter-spacing:1px}
+main{max-width:1180px;margin:28px auto;padding:0 18px}
+.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:16px}
+h1{font-family:'DotGothic16',sans-serif;font-size:clamp(25px,4vw,38px);margin:0 0 5px}
+.subtitle{color:#706b58;font-size:14px}
+.day-tag{background:#fff8e9;border:2px solid #d7c7a5;padding:9px 13px;border-radius:8px;font-size:12px;white-space:nowrap}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.room-card,.side-card{background:var(--paper);border:3px solid #c9b995;box-shadow:5px 5px 0 #b7a887;border-radius:10px;overflow:hidden}
+.room-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#f0e5ca;border-bottom:3px solid #d5c5a3}
+.room-head strong{font-family:'DotGothic16';font-size:15px}
+.room-head span{font-size:11px;color:#746d5b}
+.room{height:510px;position:relative;overflow:hidden;cursor:crosshair;image-rendering:pixelated;background-color:#c8a878;background-image:
+linear-gradient(90deg,transparent 49.6%,rgba(111,77,48,.13) 50%,transparent 50.4%),
+linear-gradient(0deg,transparent 49.6%,rgba(111,77,48,.13) 50%,transparent 50.4%),
+repeating-linear-gradient(0deg,#cdb58b 0 3px,#d7c49d 3px 6px,#c9b184 6px 8px);
+background-size:100% 100%,100% 100%,100% 126px}
+.wall{position:absolute;inset:0 0 auto;height:155px;background:#e7d6b6;border-bottom:9px solid #9a704c;box-shadow:0 8px 0 rgba(82,58,38,.15)}
+.wall:before{content:"";position:absolute;left:0;right:0;top:17px;height:8px;background:#b68b61;box-shadow:0 78px 0 #b68b61}
+.shouji{position:absolute;top:27px;left:8%;width:35%;height:104px;background:#f4e9d1;border:8px solid #805d40;box-shadow:inset 0 0 0 3px #b68b61}
+.shouji:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 28px,#9b7652 29px 33px),repeating-linear-gradient(0deg,transparent 0 29px,#9b7652 30px 34px)}
+.tokonoma{position:absolute;right:9%;top:25px;width:25%;height:112px;background:#d8c29a;border:7px solid #806044;box-shadow:inset 0 0 0 3px #b48b60}
+.scroll{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:30px;height:70px;background:#f5e9c8;border:4px solid #a27b52}
+.scroll:after{content:"";position:absolute;left:-7px;right:-7px;bottom:-5px;height:6px;background:#805b3b}
+.plant{position:absolute;right:4%;top:95px;font-size:48px;filter:drop-shadow(3px 4px 0 #8b6543)}
+.floor-mat{position:absolute;bottom:0;left:0;right:0;height:15px;background:#9b754e;border-top:5px solid #d6bd91}
+.table{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);width:190px;height:62px;background:#98633d;border:7px solid #70482f;border-radius:3px;box-shadow:0 9px 0 #70482f,0 13px 0 rgba(66,45,28,.15);z-index:3}
+.table:before{content:"";position:absolute;left:12px;right:12px;bottom:-35px;height:30px;border-left:8px solid #70482f;border-right:8px solid #70482f}
+.table:after{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:40px;height:26px;background:#e9d7b2;border:4px solid #76533a}
+.cushion{position:absolute;bottom:65px;width:85px;height:31px;background:#b95f50;border:5px solid #824b3d;border-radius:7px}
+.cushion.left{left:20%}.cushion.right{right:20%;background:#657e70;border-color:#405b4e}
+.window-light{position:absolute;inset:155px 0 0;background:linear-gradient(115deg,rgba(255,245,201,.15),transparent 50%);pointer-events:none}
+.room-hint{position:absolute;left:14px;bottom:13px;color:#5e503a;font-size:11px;background:#fff6dfcc;padding:6px 9px;border:1px solid #b99c6b;border-radius:5px;z-index:4;pointer-events:none}
+.cat{position:absolute;width:76px;height:76px;z-index:2;transform:translate(-50%,-50%);animation:arrive .35s steps(4,end),bob 2.8s steps(2,end) infinite;filter:drop-shadow(3px 4px 0 rgba(58,43,29,.2));cursor:pointer}
+.cat svg{width:100%;height:100%;image-rendering:pixelated;overflow:visible}
+.cat:hover{z-index:5;filter:drop-shadow(0 0 5px #fff2b4)}
+.cat-name{position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8e8;border:2px solid #967b54;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700}
+@keyframes arrive{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-3px}}
+.food{position:absolute;width:18px;height:18px;background:#e9b64f;border:4px solid #a56c31;transform:translate(-50%,-50%);z-index:4;box-shadow:0 0 0 3px #f6e3a8;animation:foodpop .25s steps(3,end);pointer-events:none}
+@keyframes foodpop{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
+.spark{position:absolute;z-index:6;pointer-events:none;font-size:20px;animation:spark .8s ease-out forwards}
+@keyframes spark{to{opacity:0;transform:translateY(-25px) scale(1.5)}}
+.sidebar{display:flex;flex-direction:column;gap:14px}
+.side-card{padding:15px}
+.side-title{font-family:'DotGothic16';font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between}
+.food-count{display:flex;align-items:center;gap:10px;background:#f2e6c9;border:2px solid #d3c09a;border-radius:8px;padding:10px}
+.food-icon{font-size:28px}
+.count-num{font-family:'DotGothic16';font-size:29px;font-weight:bold;line-height:1}
+.count-label{font-size:10px;color:#756b56}
+.progress{height:8px;background:#ded2b8;border-radius:9px;margin:12px 0 7px;overflow:hidden}
+.progress>div{height:100%;background:#7d9a67;transition:width .2s}
+.small-row{display:flex;justify-content:space-between;font-size:11px;color:#766e5b}
+.feed-btn{width:100%;border:0;background:#54775b;color:white;border-radius:7px;padding:12px;margin-top:13px;font-weight:900;box-shadow:0 4px 0 #36553e}
+.feed-btn:hover{background:#638965;transform:translateY(-1px)}
+.feed-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #36553e}
+.feed-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.timer{margin-top:10px;font-size:11px;text-align:center;color:#756b56}
+.timer b{font-family:'DotGothic16';color:#4d6f53}
+.collection{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.collection-item{background:#f1e7d2;border:1px solid #d7c6a4;border-radius:6px;padding:7px 2px;text-align:center;min-width:0}
+.collection-item .mini{font-size:21px;display:block;filter:grayscale(1);opacity:.35}
+.collection-item.seen .mini{filter:none;opacity:1}
+.collection-item small{display:block;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collection-item .seen-label{font-size:8px;color:#6d875f}
+.tip{font-size:11px;line-height:1.8;color:#756b56;margin:0}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#293b33;color:#fff4dc;padding:11px 17px;border:2px solid #e1c17b;border-radius:7px;opacity:0;pointer-events:none;transition:.25s;z-index:20;font-size:13px;box-shadow:3px 3px 0 #a28b60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:#837962;font-size:10px;margin:23px 0}
+@media(max-width:800px){.game-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.collection-card{grid-column:1/-1}.room{height:460px}}
+@media(max-width:520px){.topbar{height:60px}.top-note{display:none}.intro{align-items:start;flex-direction:column}.room{height:400px}.sidebar{grid-template-columns:1fr}.collection-card{grid-column:auto}.shouji{width:40%;left:5%}.tokonoma{right:6%;width:28%}.table{bottom:75px}.cushion{bottom:48px}.cat{width:65px;height:65px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">🐾</span><span>貓咪和室 NEKO TATAMI</span></div>
+  <div class="top-note">一間安靜的和室・等待貓咪來訪</div>
+</header>
+<main>
+  <section class="intro">
+    <div><h1>今天也有貓咪來作客！</h1><div class="subtitle">放下一點飼料，讓可愛的貓朋友來陪你。</div></div>
+    <div class="day-tag">🍵 和室營業中　／　自由放鬆時間</div>
+  </section>
+  <div class="game-layout">
+    <section class="room-card">
+      <div class="room-head"><strong>🏠 榻榻米小屋</strong><span id="visitorText">目前有 0 隻貓咪在玩耍</span></div>
+      <div class="room" id="room" aria-label="點擊地板放置飼料，吸引貓咪">
+        <div class="wall"></div><div class="shouji"></div><div class="tokonoma"><div class="scroll"></div></div><div class="plant">🪴</div>
+        <div class="window-light"></div><div class="cushion left"></div><div class="cushion right"></div><div class="table"></div><div class="floor-mat"></div>
+        <div class="room-hint">✦ 點擊榻榻米任意位置放飼料 ✦</div>
+      </div>
+    </section>
+    <aside class="sidebar">
+      <section class="side-card">
+        <h2 class="side-title">🥣 飼料罐 <span style="font-size:10px;color:#8b8069">最多 99</span></h2>
+        <div class="food-count"><span class="food-icon">🐟</span><div><div class="count-num" id="foodCount">12</div><div class="count-label">份飼料</div></div></div>
+        <div class="progress"><div id="foodProgress" style="width:12.1%"></div></div>
+        <div class="small-row"><span>儲存量</span><b id="foodPercent">12 / 99</b></div>
+        <button class="feed-btn" id="feedBtn">🐾 放下飼料（點我）</button>
+        <div class="timer">下次免費獲得：<b id="timer">01:00</b></div>
+      </section>
+      <section class="side-card collection-card">
+        <h2 class="side-title">📖 貓咪圖鑑 <span id="collectionCount">0 / 12</span></h2>
+        <div class="collection" id="collection"></div>
+      </section>
+      <section class="side-card">
+        <h2 class="side-title">🌿 小小提示</h2>
+        <p class="tip">每分鐘會自動獲得 1 份飼料，最多累積 99 份。點擊和室地板就能放下飼料，吸引貓咪來訪。不同毛色的貓咪會輪流出現，記得收集完整圖鑑喔！</p>
+      </section>
+    </aside>
+  </div>
+  <div class="footer">NEKO TATAMI ・ 慢慢等待，總會遇見貓咪。　© 2026</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const cats = [
+ {id:'momo',name:'麻糬',coat:'#f3eee0',patch:'#d5c6a8',eye:'#789b78',mark:'cream'},
+ {id:'sumi',name:'墨墨',coat:'#34383c',patch:'#34383c',eye:'#d5b85c',mark:'black'},
+ {id:'kinako',name:'黃豆粉',coat:'#d89b55',patch:'#f0d5a4',eye:'#7b9b73',mark:'orange'},
+ {id:'ichigo',name:'草莓',coat:'#f0a3a4',patch:'#fff0e4',eye:'#6e9b79',mark:'pink'},
+ {id:'ao',name:'小藍',coat:'#8998aa',patch:'#d7dce0',eye:'#b7a66c',mark:'blue'},
+ {id:'mike',name:'三花',coat:'#f2e8d4',patch:'#d18b53',eye:'#7e9c77',mark:'calico'},
+ {id:'tora',name:'虎斑',coat:'#bd8a57',patch:'#714c35',eye:'#b1a45d',mark:'tabby'},
+ {id:'goma',name:'芝麻',coat:'#e6e4df',patch:'#55565b',eye:'#8eaa78',mark:'gray'},
+ {id:'yuki',name:'雪丸',coat:'#fffaf0',patch:'#fffaf0',eye:'#7aa1a0',mark:'white'},
+ {id:'choco',name:'可可',coat:'#795541',patch:'#bd9474',eye:'#d0b65c',mark:'brown'},
+ {id:'mikan',name:'橘子',coat:'#e88c3e',patch:'#f6c17b',eye:'#79966c',mark:'ginger'},
+ {id:'luna',name:'月見',coat:'#b5a0c9',patch:'#e4d8ef',eye:'#8ca58b',mark:'lilac'}
+];
+const room=document.getElementById('room'), toastEl=document.getElementById('toast');
+let food=Number(localStorage.getItem('nekoFood') ?? 12);
+let seen=JSON.parse(localStorage.getItem('nekoSeen')||'[]');
+let lastGift=Number(localStorage.getItem('nekoLastGift')||Date.now());
+let visitors=[];
+function save(){localStorage.setItem('nekoFood',food);localStorage.setItem('nekoSeen',JSON.stringify(seen));localStorage.setItem('nekoLastGift',lastGift)}
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>toastEl.classList.remove('show'),1900)}
+function updateFood(){
+ document.getElementById('foodCount').textContent=food;
+ document.getElementById('foodPercent').textContent=`${food} / 99`;
+ document.getElementById('foodProgress').style.width=(food/99*100)+'%';
+ document.getElementById('feedBtn').disabled=food<=0;
+}
+function renderCollection(){
+ const el=document.getElementById('collection');el.innerHTML='';
+ cats.forEach(c=>{const item=document.createElement('div');item.className='collection-item'+(seen.includes(c.id)?' seen':'');item.innerHTML=`<span class="mini">🐈</span><small>${c.name}</small><span class="seen-label">${seen.includes(c.id)?'已遇見':'未遇見'}</span>`;el.appendChild(item)});
+ document.getElementById('collectionCount').textContent=`${seen.length} / ${cats.length}`;
+}
+function catSVG(c){
+ let patch='';
+ if(c.mark==='calico')patch=`<rect x="37" y="25" width="18" height="18" fill="#d18b53"/><rect x="18" y="44" width="18" height="13" fill="#33343a"/>`;
+ else if(c.mark==='tabby'||c.mark==='ginger')patch=`<rect x="19" y="32" width="5" height="18" fill="${c.patch}"/><rect x="31" y="28" width="5" height="16" fill="${c.patch}"/><rect x="47" y="30" width="5" height="17" fill="${c.patch}"/>`;
+ else if(c.mark==='black')patch=`<rect x="29" y="45" width="20" height="9" fill="#555b60"/>`;
+ else if(c.mark!=='white'&&c.mark!=='cream')patch=`<rect x="18" y="42" width="16" height="13" fill="${c.patch}"/>`;
+ return `<svg viewBox="0 0 72 72" shape-rendering="crispEdges" aria-label="${c.name}">
+ <rect x="12" y="13" width="16" height="17" fill="${c.coat}"/><rect x="44" y="13" width="16" height="17" fill="${c.coat}"/>
+ <rect x="15" y="8" width="10" height="11" fill="${c.coat}"/><rect x="47" y="8" width="10" height="11" fill="${c.coat}"/>
+ <rect x="13" y="25" width="48" height="31" fill="${c.coat}"/><rect x="19" y="19" width="36" height="9" fill="${c.coat}"/>
+ ${patch}
+ <rect x="23" y="34" width="7" height="8" fill="#252b2b"/><rect x="45" y="34" width="7" height="8" fill="#252b2b"/>
+ <rect x="25" y="35" width="3" height="3" fill="${c.eye}"/><rect x="47" y="35" width="3" height="3" fill="${c.eye}"/>
+ <rect x="34" y="44" width="7" height="5" fill="#d98783"/><rect x="31" y="49" width="5" height="3" fill="#704c4b"/><rect x="40" y="49" width="5" height="3" fill="#704c4b"/>
+ <rect x="18" y="54" width="13" height="10" fill="${c.coat}"/><rect x="43" y="54" width="13" height="10" fill="${c.coat}"/>
+ <rect x="4" y="43" width="12" height="7" fill="${c.coat}"/><rect x="2" y="37" width="7" height="8" fill="${c.coat}"/>
+ <rect x="21" y="62" width="12" height="5" fill="#e9dfc9"/><rect x="43" y="62" width="12" height="5" fill="#e9dfc9"/>
+ </svg>`;
+}
+function spawnCat(x,y){
+ if(visitors.length>=8){toast('和室裡的貓咪已經很多啦！');return}
+ let choices=cats.filter(c=>!visitors.some(v=>v.cat.id===c.id));
+ if(!choices.length) choices=cats;
+ const c=choices[Math.floor(Math.random()*choices.length)];
+ const node=document.createElement('div');node.className='cat';node.style.left=x+'%';node.style.top=y+'%';node.innerHTML=`<span class="cat-name">${c.name}</span>${catSVG(c)}`;
+ node.title=`${c.name}｜點擊和牠打招呼`;
+ node.addEventListener('click',e=>{e.stopPropagation();toast(`${c.name}：喵～謝謝你的飼料！`);spark(x,y,'♥')});
+ room.appendChild(node);visitors.push({cat:c,node});
+ if(!seen.includes(c.id)){seen.push(c.id);save();renderCollection();toast(`新朋友登場！你遇見了「${c.name}」！`)}
+ document.getElementById('visitorText').textContent=`目前有 ${visitors.length} 隻貓咪在玩耍`;
+ // Visitors wander away after a while, leaving the room lively but uncluttered.
+ setTimeout(()=>{node.style.transition='opacity 1.2s';node.style.opacity='0';setTimeout(()=>{node.remove();visitors=visitors.filter(v=>v.node!==node);document.getElementById('visitorText').textContent=`目前有 ${visitors.length} 隻貓咪在玩耍`},1250)},35000+Math.random()*20000);
+}
+function spark(x,y,word='✦'){const s=document.createElement('div');s.className='spark';s.textContent=word;s.style.left=x+'%';s.style.top=y+'%';room.appendChild(s);setTimeout(()=>s.remove(),850)}
+function placeFood(clientX,clientY){
+ if(food<=0){toast('飼料不夠了！等候免費飼料吧。');return}
+ food--;save();updateFood();
+ const r=room.getBoundingClientRect();
+ let x=Math.max(7,Math.min(93,(clientX-r.left)/r.width*100));
+ let y=Math.max(39,Math.min(91,(clientY-r.top)/r.height*100));
+ const f=document.createElement('div');f.className='food';f.style.left=x+'%';f.style.top=y+'%';room.appendChild(f);
+ spark(x,y,'✦');
+ setTimeout(()=>{f.remove();spawnCat(Math.max(10,Math.min(90,x+(Math.random()*22-11))),Math.max(42,Math.min(88,y+(Math.random()*14-7))))},650+Math.random()*650);
+}
+room.addEventListener('click',e=>{if(e.target.closest('.cat'))return;placeFood(e.clientX,e.clientY)});
+document.getElementById('feedBtn').addEventListener('click',()=>{
+ const r=room.getBoundingClientRect();placeFood(r.left+r.width*(.42+Math.random()*.16),r.top+r.height*(.68+Math.random()*.12));
+});
+function tick(){
+ const now=Date.now(),elapsed=Math.max(0,now-lastGift);
+ const gifts=Math.floor(elapsed/60000);
+ if(gifts>0){const gained=Math.min(gifts,99-food);if(gained>0){food+=gained;toast(`免費飼料 +${gained}！`)}lastGift+=gifts*60000;if(food>=99)lastGift=now;save();updateFood()}
+ const remain=food>=99?60000:60000-(Date.now()-lastGift);
+ const sec=Math.max(0,Math.ceil(remain/1000));
+ document.getElementById('timer').textContent=food>=99?'已達上限':`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+}
+updateFood();renderCollection();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
